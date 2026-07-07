@@ -4,7 +4,8 @@ const handleResponse = (res, status, message, data = null) => {
 
 const {
   getUserService,
-  postUserService
+  postUserService,
+  ByIdService
 } = require("../model/userModels.js");
 
 const postUser = async (req, res, next) => { 
@@ -25,8 +26,18 @@ const getUsers = async (req, res, next) => {
     next(error);
   }
 };
+const getById = async (req, res, next) => { 
+  try {
+    const id = req.params.id;
+    const fetchedData = await ByIdService(id);
+    handleResponse(res, 200, "Data Fetched Succefully", fetchedData);
+  } catch (error) {
+    next(error)
+  }
+ }
 
 module.exports = {
   postUser,
-  getUsers
+  getUsers,
+  getById
 };
