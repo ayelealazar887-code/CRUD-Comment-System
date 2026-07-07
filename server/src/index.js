@@ -4,7 +4,8 @@ const cors = require("cors");
 const CreateUserTable  = require('./data/createUserTable.js');
 const pool  = require("./config/data.js");
 const router = require('./routes/userRoutes.js');
-const errorHandler = require("./middleware/errorHandler.js")
+const errorHandler = require("./middleware/errorHandler.js");
+const commentRouter = require('./routes/commentRoute.js');
 dotenv.config();
 
 const app = express();
@@ -12,6 +13,7 @@ const app = express();
 app.use(express.json());
 app.use(cors());
 app.use('/api', router);
+app.use('/comments',commentRouter)
 app.use(errorHandler);
 
 CreateUserTable()

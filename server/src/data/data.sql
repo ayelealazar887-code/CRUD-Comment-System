@@ -6,3 +6,15 @@ CREATE TABLE IF NOT EXISTS posts (
     created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE TABLE IF NOT EXISTS "Comments" (
+    id SERIAL PRIMARY KEY,
+    commentBody TEXT NOT NULL,
+    postId INTEGER NOT NULL,
+    username VARCHAR(255) NOT NULL,
+
+    CONSTRAINT fk_post
+        FOREIGN KEY (postId)
+        REFERENCES "posts"(id)
+        ON DELETE CASCADE
+);
