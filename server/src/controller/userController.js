@@ -7,8 +7,11 @@ const {
   postUserService,
   ByIdService,
   commentService,
-  postCommentService
+  postCommentService,
+  userAuthService,
+  userLoginService
 } = require("../model/userModels.js");
+const bcrypt = require("bcrypt");
 
 const postUser = async (req, res, next) => {
   try {
@@ -48,11 +51,47 @@ const getComment = async (req, res, next) => {
 };
 const postComment = async (req, res, next) => {
   try {
-    const {  commentBody,  postId, username } = req.body;
+    const { commentBody, postId, username } = req.body;
     const newPost = await postCommentService(commentBody, postId, username);
     handleResponse(res, 201, "Sent", newPost);
   } catch (error) {
     next(error);
+  }
+};
+const registerUser = async (req, res, next) => {
+  try {
+    const { username, password } = req.body;
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const user = await userAuthService(username, hashedPassword);
+    console.log(user)
+    handleResponse(res, 200, "registered", user);
+  } catch (error) {
+    next(error);
+  }
+};
+const loginUser = async (req, res, next) => {
+  try {
+    const { username, password } = req.body;
+    
+    const user = await userLoginService(username);
+
+    if (!user) {
+      return handleResponse(res, 401, "Invalid username or password");
+    }
+
+    // Compare the entered passd with the stored hash
+    const isMatch = await bcrypt.compare(password, user.password);
+
+    if (!isMatch) {
+      return handleResponse(res, 401, "Invalid username or password");
+      // or:
+      // return res.status(401).json({ message: "Invalid username or password" });
+    }
+
+    return handleResponse(res, 200, "Logged In", user);
+
+  } catch (error) {
+    return next(error);
   }
 };
 
@@ -61,5 +100,7 @@ module.exports = {
   getUsers,
   getById,
   getComment,
-  postComment
+  postComment,
+  registerUser,
+  loginUser,
 };

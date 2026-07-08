@@ -397,4 +397,121 @@ span {
   padding: 0 18px;
   height: 42px;
 }
- 
+
+/* =====================================================
+   Isolated Auth View (Purple Gradient Screen Theme)
+===================================================== */
+
+/* Wrap your authentication page HTML in a div with class "auth-screen" 
+   to display this specific styling without leaking into other pages */
+.auth-screen {
+  background: linear-gradient(135deg, #4f46e5, #7c3aed);
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+.auth-screen .container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 20px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.auth-screen .card {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  border-radius: 18px;
+  padding: 40px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+  cursor: default;
+  transform: none;
+}
+
+/* Remove the speech bubble triangle trick specifically for the auth card */
+.auth-screen .card::after {
+  display: none;
+}
+
+.auth-screen .card:hover {
+  transform: none;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.auth-screen .card h1 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.auth-screen .card p {
+  text-align: center;
+  color: #777;
+  margin-bottom: 30px;
+}
+
+.auth-screen form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.auth-screen input {
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.auth-screen input:focus {
+  outline: none;
+  border-color: #4f46e5;
+  box-shadow: 0 0 8px rgba(79, 70, 229, 0.3);
+}
+
+.auth-screen button {
+  padding: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #4f46e5;
+  color: white;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.auth-screen button:hover {
+  background: #4338ca;
+  transform: translateY(-2px);
+}
+
+.auth-screen span {
+  display: block;
+  margin-top: 20px;
+  text-align: center;
+  color: #666;
+  font-size: 14px;
+}
+
+.auth-screen span a {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.auth-screen span a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+  .auth-screen .card {
+    padding: 30px 25px;
+  }
+}

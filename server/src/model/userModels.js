@@ -30,10 +30,30 @@ const postCommentService = async (commentBody, postId, username) => {
     [commentBody, postId, username]
   );
 };
+const userAuthService = async (username, password) => {
+  const result = await pool.query(
+    `INSERT INTO users (username, password)
+     VALUES ($1, $2)
+     RETURNING id, username`,
+    [username, password]
+  );
+
+  return result.rows[0];
+};
+ const userLoginService = async (username) => {
+  const result = await pool.query(
+    "SELECT * FROM users WHERE username = $1",
+    [username]
+  );
+  console.log(result.rows[0])
+  return result.rows[0];
+};
 module.exports = {
   getUserService,
   postUserService,
   ByIdService,
   commentService,
-  postCommentService
+  postCommentService,
+  userAuthService,
+  userLoginService
 };
