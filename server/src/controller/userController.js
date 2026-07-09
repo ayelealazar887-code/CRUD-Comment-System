@@ -54,7 +54,9 @@ const getComment = async (req, res, next) => {
 };
 const postComment = async (req, res, next) => {
   try {
-    const { commentBody, postId, username } = req.body;
+    const { commentBody, postId } = req.body;
+    console.log(req.user);
+    const username = req.user.username;
     const newPost = await postCommentService(commentBody, postId, username);
     handleResponse(res, 201, "Sent", newPost);
   } catch (error) {

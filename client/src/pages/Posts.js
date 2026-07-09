@@ -30,8 +30,17 @@ function Posts() {
     await axios.post("http://localhost:5000/comments", {
       commentBody: newComment,
       postId: id,
-      username: "someUsername",
-    });
+    },
+    { 
+      headers: {
+        accessToken: sessionStorage.getItem("accessToken")
+      }
+     }
+  ).then((response) => {
+    if(response.data.error) {
+      console.log(response.data.error)
+    }
+  })
 
    
 
@@ -42,7 +51,7 @@ function Posts() {
     setComment(response.data.data);
   } catch (err) {
     console.error("Error posting comment:", err);
-    alert("❌ Failed to send comment. Please try again.");
+    alert(" Failed to send comment. Please try again.");
   }
 };
 
