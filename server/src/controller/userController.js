@@ -9,9 +9,12 @@ const {
   commentService,
   postCommentService,
   userAuthService,
-  userLoginService
+  userLoginService,
 } = require("../model/userModels.js");
+const jwt = require("jsonwebtoken");
 const bcrypt = require("bcrypt");
+require("dotenv").config();
+
 
 const postUser = async (req, res, next) => {
   try {
@@ -63,7 +66,7 @@ const registerUser = async (req, res, next) => {
     const { username, password } = req.body;
     const hashedPassword = await bcrypt.hash(password, 10);
     const user = await userAuthService(username, hashedPassword);
-    console.log(user)
+    console.log(user);
     handleResponse(res, 200, "registered", user);
   } catch (error) {
     next(error);
@@ -72,7 +75,7 @@ const registerUser = async (req, res, next) => {
 const loginUser = async (req, res, next) => {
   try {
     const { username, password } = req.body;
-    
+
     const user = await userLoginService(username);
 
     if (!user) {
@@ -88,8 +91,21 @@ const loginUser = async (req, res, next) => {
       // return res.status(401).json({ message: "Invalid username or password" });
     }
 
-    return handleResponse(res, 200, "Logged In", user);
+    const accessToken = jwt.sign(
+      {
+        username: user.username,
+        id: user.id,
+      },
+      process.env.JWT_SECRET,
+      {
+        expiresIn: "1h",
+      },
+    );
+     
+    
+    console.log(accessToken);
 
+    return handleResponse(res, 200, "Logged In", accessToken);
   } catch (error) {
     return next(error);
   }
